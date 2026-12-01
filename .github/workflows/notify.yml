@@ -2,7 +2,9 @@ name: News notifications
 
 on:
   schedule:
-    - cron: "*/10 * * * *" # every 10 minutes (GitHub may delay a few minutes)
+    # Every 10 minutes at :03, :13, :23 ... (GitHub is busiest at :00, and
+    # may still delay runs by a few minutes).
+    - cron: "3-59/10 * * * *"
   workflow_dispatch: # "Run workflow" button for manual testing
 
 permissions:
@@ -17,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
